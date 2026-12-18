@@ -60,7 +60,7 @@ public class ControleAluno {
         return repositorio.listarTodos();
     }
 
-    public ArrayList<Aluno> listarPorEscola(int idEscola) {
+    public ArrayList<Aluno> listarAlunoEscola(int idEscola) {
         if (idEscola < 0){
             return null;
         }
@@ -68,7 +68,7 @@ public class ControleAluno {
         return repositorio.listarPorEscola(idEscola);
     }
 
-    public ArrayList<Aluno> listarPorCategoria(Classificacao categoria) {
+    public ArrayList<Aluno> listarAlunoCategoria(Classificacao categoria) {
         if (categoria == null) {
             return null;
         }
@@ -76,7 +76,7 @@ public class ControleAluno {
         return repositorio.listarPorCategoria(categoria);
     }
 
-    public ArrayList<Aluno> listarFaixaDeRisco() {
+    public ArrayList<Aluno> listarAlunoRisco() {
         return repositorio.listarFaixaDeRisco();
     }
 

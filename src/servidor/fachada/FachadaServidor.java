@@ -1,5 +1,6 @@
 package servidor.fachada;
 
+import modelo.contrato.Fachada;
 import modelo.entidade.Aluno;
 import modelo.entidade.Escola;
 import modelo.entidade.Classificacao;
@@ -11,11 +12,11 @@ import servidor.negocio.ControleEscola;
 
 import java.util.ArrayList;
 
-public class FachadaServidor {
-    private ControleAluno controleAluno;
-    private ControleEscola controleEscola;
+public class FachadaServidor implements Fachada {
+    private final ControleAluno controleAluno;
+    private final ControleEscola controleEscola;
     private static FachadaServidor instancia;
-    private ControleNutricionista controleNutricionista;
+    private final ControleNutricionista controleNutricionista;
 
     private FachadaServidor() {
         this.controleAluno = ControleAluno.getInstance();
@@ -32,77 +33,96 @@ public class FachadaServidor {
 
     // ALUNO
 
+    @Override
     public boolean cadastrarAluno(Aluno aluno) {
         return controleAluno.cadastrarAluno(aluno);
     }
 
+    @Override
     public boolean alterarAluno(Aluno aluno){
         return controleAluno.alterarAluno(aluno);
     }
 
-    public boolean removerAluno(int idAluno) {
+    @Override
+    public boolean excluirAluno(int idAluno) {
         return controleAluno.excluirAluno(idAluno);
     }
 
-    public ArrayList<Aluno> listarAlunos() {
+    @Override
+    public ArrayList<Aluno> listarAluno() {
         return controleAluno.listarAlunos();
     }
 
-    public ArrayList<Aluno> listarPorEscola(int idEscola) {
-        return controleAluno.listarPorEscola(idEscola);
+    @Override
+    public ArrayList<Aluno> listarAlunoEscola(int idEscola) {
+        return controleAluno.listarAlunoEscola(idEscola);
     }
 
-    public ArrayList<Aluno> listarPorCategoria(Classificacao categoria){
-        return controleAluno.listarPorCategoria(categoria);
+    @Override
+    public ArrayList<Aluno> listarAlunoCategoria(Classificacao categoria){
+        return controleAluno.listarAlunoCategoria(categoria);
     }
 
-    public ArrayList<Aluno> listarFaixaDeRisco(){
-        return controleAluno.listarFaixaDeRisco();
+    @Override
+    public ArrayList<Aluno> listarAlunoRisco(){
+        return controleAluno.listarAlunoRisco();
     }
 
+    @Override
     public Aluno buscarAluno(int idAluno) {
         return controleAluno.buscarAluno(idAluno);
     }
 
     // ESCOLA
 
+    @Override
     public boolean cadastrarEscola(Escola escola){
         return controleEscola.cadastrarEscola(escola);
     }
 
+    @Override
     public boolean alterarEscola(Escola escola) {
         return controleEscola.alterarEscola(escola);
     }
 
-    public boolean removerEscola(int idEscola){
+    @Override
+    public boolean excluirEscola(int idEscola){
         return controleEscola.excluirEscola(idEscola);
     }
 
+    @Override
     public ArrayList<Escola> listarEscola() {
         return controleEscola.listarEscolas();
     }
 
+    @Override
     public Escola buscarEscola(int idEscola) {
         return controleEscola.buscarEscola(idEscola);
     }
 
     // NUTRICIONISTA
+
+    @Override
     public boolean cadastrarNutricionista(Nutricionista nutricionista) {
         return controleNutricionista.cadastrarNutricionista(nutricionista);
     }
 
+    @Override
     public boolean alterarNutricionista(Nutricionista nutricionista) {
         return controleNutricionista.alterarNutricionista(nutricionista);
     }
 
-    public boolean removerNutricionista(int idNutri) {
+    @Override
+    public boolean excluirNutricionista(int idNutri) {
         return controleNutricionista.excluirNutricionista(idNutri);
     }
 
+    @Override
     public Nutricionista buscarNutricionista(int idNutricionista) {
         return controleNutricionista.buscarNutricionista(idNutricionista);
     }
 
+    @Override
     public ArrayList<Nutricionista> listarNutricionista() {
         return controleNutricionista.listarNutricionista();
     }

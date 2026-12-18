@@ -74,27 +74,27 @@ public class ComunicacaoServidor {
             }
 
             case EXCLUIR -> {
-                saida = fachada.removerAluno((int) msg.getDados());
+                saida = fachada.excluirAluno((int) msg.getDados());
                 return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
             }
 
             case LISTAR -> {
-                lista = fachada.listarAlunos();
+                lista = fachada.listarAluno();
                 return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
             }
 
             case LISTAR_CATEGORIA -> {
-                lista = fachada.listarPorCategoria((Classificacao) msg.getDados());
+                lista = fachada.listarAlunoCategoria((Classificacao) msg.getDados());
                 return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
             }
 
             case LISTAR_ESCOLA -> {
-                lista = fachada.listarPorEscola((int) msg.getDados());
+                lista = fachada.listarAlunoEscola((int) msg.getDados());
                 return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
             }
 
             case LISTAR_RISCO -> {
-                lista = fachada.listarFaixaDeRisco();
+                lista = fachada.listarAlunoRisco();
                 return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
             }
 
@@ -124,7 +124,7 @@ public class ComunicacaoServidor {
             }
 
             case EXCLUIR -> {
-                boolean saida = fachada.removerEscola((int) msg.getDados());
+                boolean saida = fachada.excluirEscola((int) msg.getDados());
                 return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
             }
 
@@ -159,7 +159,7 @@ public class ComunicacaoServidor {
             }
 
             case EXCLUIR -> {
-                boolean saida = fachada.removerNutricionista((int) msg.getDados());
+                boolean saida = fachada.excluirNutricionista((int) msg.getDados());
                 return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
             }
 
