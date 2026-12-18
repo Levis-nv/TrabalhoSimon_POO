@@ -1,7 +1,6 @@
 package cliente.ui;
 
 import cliente.fachada.FachadaCliente;
-import modelo.entidade.Escola;
 import modelo.entidade.Nutricionista;
 
 import java.io.IOException;
@@ -9,8 +8,8 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class UINutricionista {
-    private Scanner scan;
-    private FachadaCliente fachada;
+    private final Scanner scan;
+    private final FachadaCliente fachada;
 
     public UINutricionista(FachadaCliente fachada) {
         this.scan = new Scanner(System.in);
@@ -63,22 +62,43 @@ public class UINutricionista {
         } while (op != 0);
     }
 
-    public void add(){
+    public void add() {
         System.out.println("Escreva o seu nome");
         String nome = scan.nextLine();
+
+        while (nome.isEmpty()) {
+            System.out.println("Escreva um nome válido");
+            nome = scan.next();
+        }
 
         System.out.println("Escreva o seu nome de usuário");
         String nomeUsuario = scan.nextLine();
 
+        while (nomeUsuario.isEmpty()) {
+            System.out.println("Escreva um nome válido");
+            nomeUsuario = scan.next();
+        }
+
         System.out.println("Escreva sua senha");
         String senha = scan.nextLine();
+
+        while (senha.isEmpty()) {
+            System.out.println("Escreva uma senha válida");
+            senha = scan.next();
+        }
+
 
         Nutricionista nutricionista = new Nutricionista(nome, nomeUsuario, senha);
 
         try {
-            String resposta = fachada.cadastrarNutricionista(nutricionista);
+            boolean resposta = fachada.cadastrarNutricionista(nutricionista);
 
-            System.out.println(resposta);
+            if (resposta) {
+                System.out.println("Nutricionista cadastrado com sucesso");
+            } else {
+                System.out.println("Houve erro no cadastro de nutricionista");
+            }
+
         } catch (IOException e) {
             System.out.println("Erro na comunicação com o servidor");
 
@@ -89,7 +109,7 @@ public class UINutricionista {
 
     }
 
-    public void alterar(){
+    public void alterar() {
         try {
             listarNutricionista(fachada.listarNutricionista());
         } catch (IOException e) {
@@ -103,6 +123,7 @@ public class UINutricionista {
         }
 
         Nutricionista nutricionistaAlterado = null;
+
         try {
             while (nutricionistaAlterado == null) {
                 System.out.println("Escolha um nutricionista");
@@ -135,16 +156,34 @@ public class UINutricionista {
                 case 1:
                     System.out.println("Escreva o nome");
                     nutricionistaAlterado.setNome(scan.nextLine());
+
+                    while (nutricionistaAlterado.getNome().isEmpty()) {
+                        System.out.println("Escreva um nome válido");
+                        nutricionistaAlterado.setNome(scan.nextLine());
+                    }
+
                     break;
 
                 case 2:
                     System.out.println("Escreva o nome de usuário");
                     nutricionistaAlterado.setNomeUsuario(scan.nextLine());
+
+                    while (nutricionistaAlterado.getNomeUsuario().isEmpty()) {
+                        System.out.println("Escreva um nome válido");
+                        nutricionistaAlterado.setNomeUsuario(scan.nextLine());
+                    }
+
                     break;
 
                 case 3:
                     System.out.println("Escreva a senha");
                     nutricionistaAlterado.setSenha(scan.nextLine());
+
+                    while (nutricionistaAlterado.getSenha().isEmpty()) {
+                        System.out.println("Escreva um nome válido");
+                        nutricionistaAlterado.setSenha(scan.nextLine());
+                    }
+
                     break;
 
                 default:
@@ -153,8 +192,13 @@ public class UINutricionista {
         } while (op < 1 || op > 4);
 
         try {
-            String resposta = fachada.alterarNutricionista(nutricionistaAlterado);
-            System.out.println(resposta);
+            boolean resposta = fachada.alterarNutricionista(nutricionistaAlterado);
+
+            if (resposta) {
+                System.out.println("Nutricionista alterado com sucesso");
+            } else {
+                System.out.println("Houve erro na alteração de nutricionista");
+            }
 
         } catch (IOException e) {
             System.out.println("Erro na comunicação com o servidor");
@@ -166,7 +210,7 @@ public class UINutricionista {
 
     }
 
-    public void excluir(){
+    public void excluir() {
         try {
             listarNutricionista(fachada.listarNutricionista());
         } catch (IOException e) {
@@ -200,9 +244,14 @@ public class UINutricionista {
         }
 
         try {
-            String resposta = fachada.excluirNutricionista(nutricionista.getId());
+            boolean resposta = fachada.excluirNutricionista(nutricionista.getId());
 
-            System.out.println(resposta);
+            if (resposta) {
+                System.out.println("Nutricionista excluido com sucesso");
+            } else {
+                System.out.println("Erro na exclusao do nutricionista");
+            }
+
         } catch (IOException e) {
             System.out.println("Erro na comunicação com o servidor");
 
@@ -212,10 +261,10 @@ public class UINutricionista {
         }
     }
 
-    public void listarNutricionista(ArrayList<Nutricionista> arr){
+    public void listarNutricionista(ArrayList<Nutricionista> arr) {
         System.out.printf("%-8s %-15s %-15s\n",
                 "Código", "Nome", "Usuário");
-        for (Nutricionista n: arr) {
+        for (Nutricionista n : arr) {
             System.out.printf("%-8d %-15s %-15s\n", n.getId(), n.getNome());
         }
     }

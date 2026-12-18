@@ -11,21 +11,21 @@ import servidor.negocio.ControleEscola;
 
 import java.util.ArrayList;
 
-public class ServidorFachada {
+public class FachadaServidor {
     private ControleAluno controleAluno;
     private ControleEscola controleEscola;
-    private static ServidorFachada instancia;
+    private static FachadaServidor instancia;
     private ControleNutricionista controleNutricionista;
 
-    private ServidorFachada() {
+    private FachadaServidor() {
         this.controleAluno = ControleAluno.getInstance();
         this.controleEscola = ControleEscola.getInstance();
         this.controleNutricionista = ControleNutricionista.getInstance();
     }
 
-    public static ServidorFachada getInstancia() {
+    public static FachadaServidor getInstancia() {
         if (instancia == null) {
-            instancia = new ServidorFachada();
+            instancia = new FachadaServidor();
         }
         return instancia;
     }
@@ -40,8 +40,8 @@ public class ServidorFachada {
         return controleAluno.alterarAluno(aluno);
     }
 
-    public boolean removerAluno(Aluno aluno) {
-        return controleAluno.excluirAluno(aluno.getId());
+    public boolean removerAluno(int idAluno) {
+        return controleAluno.excluirAluno(idAluno);
     }
 
     public ArrayList<Aluno> listarAlunos() {
@@ -60,6 +60,10 @@ public class ServidorFachada {
         return controleAluno.listarFaixaDeRisco();
     }
 
+    public Aluno buscarAluno(int idAluno) {
+        return controleAluno.buscarAluno(idAluno);
+    }
+
     // ESCOLA
 
     public boolean cadastrarEscola(Escola escola){
@@ -70,12 +74,16 @@ public class ServidorFachada {
         return controleEscola.alterarEscola(escola);
     }
 
-    public boolean removerEscola(Escola escola){
-        return controleEscola.excluirEscola(escola.getId());
+    public boolean removerEscola(int idEscola){
+        return controleEscola.excluirEscola(idEscola);
     }
 
     public ArrayList<Escola> listarEscola() {
         return controleEscola.listarEscolas();
+    }
+
+    public Escola buscarEscola(int idEscola) {
+        return controleEscola.buscarEscola(idEscola);
     }
 
     // NUTRICIONISTA
@@ -87,8 +95,12 @@ public class ServidorFachada {
         return controleNutricionista.alterarNutricionista(nutricionista);
     }
 
-    public boolean removerNutricionista(Nutricionista nutricionista) {
-        return controleNutricionista.excluirNutricionista(nutricionista.getId());
+    public boolean removerNutricionista(int idNutri) {
+        return controleNutricionista.excluirNutricionista(idNutri);
+    }
+
+    public Nutricionista buscarNutricionista(int idNutricionista) {
+        return controleNutricionista.buscarNutricionista(idNutricionista);
     }
 
     public ArrayList<Nutricionista> listarNutricionista() {

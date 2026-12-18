@@ -1,13 +1,11 @@
 package servidor.comunicacao;
 
-import modelo.comunicacao.Entidade;
 import modelo.comunicacao.Mensagem;
-import modelo.comunicacao.Operacao;
 import modelo.entidade.Aluno;
 import modelo.entidade.Classificacao;
 import modelo.entidade.Escola;
 import modelo.entidade.Nutricionista;
-import servidor.fachada.ServidorFachada;
+import servidor.fachada.FachadaServidor;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -19,11 +17,11 @@ import java.util.ArrayList;
 public class ComunicacaoServidor {
 
     private ServerSocket serverSocket;
-    private ServidorFachada fachada;
+    private FachadaServidor fachada;
 
     public ComunicacaoServidor(int porta) throws IOException {
         this.serverSocket = new ServerSocket(porta);
-        this.fachada = ServidorFachada.getInstancia();
+        this.fachada = FachadaServidor.getInstancia();
     }
 
     public void iniciar() {
@@ -50,117 +48,135 @@ public class ComunicacaoServidor {
     }
 
     private Mensagem processarMensagem(Mensagem msg) {
-        Entidade entidade = msg.getEntidade();
 
-        if (entidade == Entidade.ALUNO) {
-            return tratarAluno(msg);
-        } else if (entidade == Entidade.ESCOLA) {
-            return tratarEscola(msg);
-        } else if (entidade == Entidade.NUTRICIONISTA) {
-            return tratarNutricionista(msg);
-        }
-
-        return new Mensagem(entidade, msg.getOperacao(), "Entidade nao encontrada");
+        return switch (msg.getEntidade()) {
+            case ALUNO -> tratarAluno(msg);
+            case ESCOLA -> tratarEscola(msg);
+            case NUTRICIONISTA -> tratarNutricionista(msg);
+            default -> new Mensagem(msg.getEntidade(), msg.getOperacao(), "Opção não encontrada");
+        };
     }
 
     private Mensagem tratarAluno(Mensagem msg) {
-        Operacao op = msg.getOperacao();
+        ArrayList<Aluno> lista;
+        boolean saida;
 
-        if (op == Operacao.CADASTRAR) {
-            Aluno aluno = (Aluno) msg.getDados();
-            boolean sucesso = fachada.cadastrarAluno(aluno);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Cadastrado com sucesso" : "Erro ao cadastrar");
+        switch (msg.getOperacao()) {
 
-        } else if (op == Operacao.ALTERAR) {
-            Aluno aluno = (Aluno) msg.getDados();
-            boolean sucesso = fachada.alterarAluno(aluno);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Alterado com sucesso" : "Erro ao alterar");
+            case CADASTRAR -> {
+                saida = fachada.cadastrarAluno((Aluno) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.EXCLUIR) {
-            int idAluno = (int) msg.getDados();
-            Aluno aluno = new Aluno();
-            aluno.setId(idAluno);
-            boolean sucesso = fachada.removerAluno(aluno);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Excluido com sucesso" : "Erro ao excluir");
+            case ALTERAR -> {
+                saida = fachada.alterarAluno((Aluno) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.LISTAR) {
-            ArrayList<Aluno> lista = fachada.listarAlunos();
-            return new Mensagem(msg.getEntidade(), op, lista);
+            case EXCLUIR -> {
+                saida = fachada.removerAluno((int) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.LISTAR_CATEGORIA) {
-            Classificacao categoria = (Classificacao) msg.getDados();
-            ArrayList<Aluno> lista = fachada.listarPorCategoria(categoria);
-            return new Mensagem(msg.getEntidade(), op, lista);
+            case LISTAR -> {
+                lista = fachada.listarAlunos();
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
+            }
 
-        } else if (op == Operacao.LISTAR_ESCOLA) {
-            int idEscola = (int) msg.getDados();
-            ArrayList<Aluno> lista = fachada.listarPorEscola(idEscola);
-            return new Mensagem(msg.getEntidade(), op, lista);
+            case LISTAR_CATEGORIA -> {
+                lista = fachada.listarPorCategoria((Classificacao) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
+            }
 
-        } else if (op == Operacao.LISTAR_RISCO) {
-            ArrayList<Aluno> lista = fachada.listarFaixaDeRisco();
-            return new Mensagem(msg.getEntidade(), op, lista);
+            case LISTAR_ESCOLA -> {
+                lista = fachada.listarPorEscola((int) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
+            }
 
-        } else if (op == Operacao.BUSCAR) {
-            return new Mensagem(msg.getEntidade(), op, "Buscar não implementado");
+            case LISTAR_RISCO -> {
+                lista = fachada.listarFaixaDeRisco();
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
+            }
+
+            case BUSCAR -> {
+                Aluno aluno = fachada.buscarAluno((int) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), aluno);
+            }
+
+            default -> {
+                return new Mensagem(msg.getEntidade(), msg.getOperacao());
+            }
         }
-
-        return new Mensagem(msg.getEntidade(), op, "Operacao invalida");
     }
 
     private Mensagem tratarEscola(Mensagem msg) {
-        Operacao op = msg.getOperacao();
+        ArrayList<Escola> lista;
 
-        if (op == Operacao.CADASTRAR) {
-            Escola escola = (Escola) msg.getDados();
-            boolean sucesso = fachada.cadastrarEscola(escola);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Escola cadastrada" : "Erro ao cadastrar escola");
+        switch (msg.getOperacao()) {
+            case CADASTRAR -> {
+                boolean saida = fachada.cadastrarEscola((Escola) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.ALTERAR) {
-            Escola escola = (Escola) msg.getDados();
-            boolean sucesso = fachada.alterarEscola(escola);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Escola alterada" : "Erro ao alterar escola");
+            case ALTERAR -> {
+                boolean saida = fachada.alterarEscola((Escola) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.EXCLUIR) {
-            int idEscola = (int) msg.getDados();
-            Escola escola = new Escola();
-            escola.setId(idEscola);
-            boolean sucesso = fachada.removerEscola(escola);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Escola excluida" : "Erro ao excluir escola");
+            case EXCLUIR -> {
+                boolean saida = fachada.removerEscola((int) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.LISTAR) {
-            ArrayList<Escola> lista = fachada.listarEscola();
-            return new Mensagem(msg.getEntidade(), op, lista);
+            case LISTAR -> {
+                lista = fachada.listarEscola();
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
+            }
+
+            case BUSCAR -> {
+                Escola escola = fachada.buscarEscola((int) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), escola);
+            }
+
+            default -> {
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), "Operacao invalida");
+            }
         }
-
-        return new Mensagem(msg.getEntidade(), op, "Operacao invalida");
     }
 
     private Mensagem tratarNutricionista(Mensagem msg) {
-        Operacao op = msg.getOperacao();
+        ArrayList<Nutricionista> lista;
 
-        if (op == Operacao.CADASTRAR) {
-            Nutricionista nutri = (Nutricionista) msg.getDados();
-            boolean sucesso = fachada.cadastrarNutricionista(nutri);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Nutricionista cadastrado" : "Erro ao cadastrar");
+        switch (msg.getOperacao()) {
+            case CADASTRAR -> {
+                boolean saida = fachada.cadastrarNutricionista((Nutricionista) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.ALTERAR) {
-            Nutricionista nutri = (Nutricionista) msg.getDados();
-            boolean sucesso = fachada.alterarNutricionista(nutri);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Nutricionista alterado" : "Erro ao alterar");
+            case ALTERAR -> {
+                boolean saida = fachada.alterarNutricionista((Nutricionista) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.EXCLUIR) {
-            int idNutri = (int) msg.getDados();
-            Nutricionista nutri = new Nutricionista("", "", "");
-            nutri.setId(idNutri);
-            boolean sucesso = fachada.removerNutricionista(nutri);
-            return new Mensagem(msg.getEntidade(), op, sucesso ? "Nutricionista excluido" : "Erro ao excluir");
+            case EXCLUIR -> {
+                boolean saida = fachada.removerNutricionista((int) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), saida);
+            }
 
-        } else if (op == Operacao.LISTAR) {
-            ArrayList<Nutricionista> lista = fachada.listarNutricionista();
-            return new Mensagem(msg.getEntidade(), op, lista);
+            case LISTAR -> {
+                lista = fachada.listarNutricionista();
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), lista);
+            }
+
+            case BUSCAR -> {
+                Nutricionista nutricionista = fachada.buscarNutricionista((int) msg.getDados());
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), nutricionista);
+            }
+
+            default -> {
+                return new Mensagem(msg.getEntidade(), msg.getOperacao(), "Operacao invalida");
+            }
         }
 
-        return new Mensagem(msg.getEntidade(), op, "Operacao invalida");
     }
 }

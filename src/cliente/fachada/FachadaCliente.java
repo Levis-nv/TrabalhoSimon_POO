@@ -6,7 +6,7 @@ import cliente.comunicacao.ComunicacaoCliente;
 import java.io.IOException;
 import java.util.ArrayList;
 
-public class FachadaCliente {
+public class FachadaCliente{
 
     private ComunicacaoCliente comunicacao;
     private static FachadaCliente instancia;
@@ -23,15 +23,15 @@ public class FachadaCliente {
         return instancia;
     }
 
-    public String cadastrarAluno(Aluno aluno) throws IOException, ClassNotFoundException {
+    public boolean cadastrarAluno(Aluno aluno) throws IOException, ClassNotFoundException {
         return comunicacao.cadastrarAluno(aluno);
     }
 
-    public String alterarAluno(Aluno aluno) throws IOException, ClassNotFoundException {
+    public boolean alterarAluno(Aluno aluno) throws IOException, ClassNotFoundException {
         return comunicacao.alterarAluno(aluno);
     }
 
-    public String excluirAluno(int idAluno) throws IOException, ClassNotFoundException {
+    public boolean excluirAluno(int idAluno) throws IOException, ClassNotFoundException {
         return comunicacao.excluirAluno(idAluno);
     }
 
@@ -51,21 +51,21 @@ public class FachadaCliente {
         return comunicacao.listarAlunoRisco();
     }
 
-    public Aluno buscarAluno(int codigo) throws IOException, ClassNotFoundException {
-        return comunicacao.buscarAluno(codigo);
+    public Aluno buscarAluno(int idAluno) throws IOException, ClassNotFoundException {
+        return comunicacao.buscarAluno(idAluno);
     }
 
     // ESCOLA
 
-    public String cadastrarEscola(Escola escola) throws IOException, ClassNotFoundException {
+    public boolean cadastrarEscola(Escola escola) throws IOException, ClassNotFoundException {
         return comunicacao.cadastrarEscola(escola);
     }
 
-    public String alterarEscola(Escola escola) throws IOException, ClassNotFoundException {
+    public boolean alterarEscola(Escola escola) throws IOException, ClassNotFoundException {
         return comunicacao.alterarEscola(escola);
     }
 
-    public String excluirEscola(int idEscola) throws IOException, ClassNotFoundException {
+    public boolean excluirEscola(int idEscola) throws IOException, ClassNotFoundException {
         return comunicacao.excluirEscola(idEscola);
     }
 
@@ -73,7 +73,29 @@ public class FachadaCliente {
         return comunicacao.listarEscola();
     }
 
-    public Escola buscarEscola(int codigo) throws IOException, ClassNotFoundException {
-        return comunicacao.buscarEscola(codigo);
+    public Escola buscarEscola(int idEscola) throws IOException, ClassNotFoundException {
+        return comunicacao.buscarEscola(idEscola);
+    }
+
+    // NUTRICIONISTA
+
+    public boolean cadastrarNutricionista(Nutricionista nutricionista) throws IOException, ClassNotFoundException {
+        return comunicacao.cadastrarNutricionista(nutricionista);
+    }
+
+    public boolean alterarNutricionista(Nutricionista nutricionista) throws IOException, ClassNotFoundException {
+        return comunicacao.alterarNutricionista(nutricionista);
+    }
+
+    public boolean excluirNutricionista(int idNutricionista) throws IOException, ClassNotFoundException {
+        return comunicacao.excluirNutricionista(idNutricionista);
+    }
+
+    public ArrayList<Nutricionista> listarNutricionista() throws IOException, ClassNotFoundException {
+        return comunicacao.listarNutricionista();
+    }
+
+    public Nutricionista buscarNutricionista(int idNutricionsita) throws IOException, ClassNotFoundException {
+        return comunicacao.buscarNutricionista(idNutricionsita);
     }
 }

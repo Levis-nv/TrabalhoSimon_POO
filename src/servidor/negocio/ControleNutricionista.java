@@ -50,6 +50,15 @@ public class ControleNutricionista {
         return repositorio.listarTodos();
     }
 
+    public Nutricionista buscarNutricionista(int idNutricionista) {
+
+        if (idNutricionista >= 0) {
+            return repositorio.buscarNutricionista(idNutricionista);
+        }
+
+        return null;
+    }
+
     private boolean validacao(Nutricionista nutricionista) {
         if (nutricionista == null){
             return false;

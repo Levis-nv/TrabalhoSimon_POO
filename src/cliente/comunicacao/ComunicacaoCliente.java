@@ -13,9 +13,9 @@ import java.util.ArrayList;
 
 public class ComunicacaoCliente {
 
-    private Socket socket;
-    private ObjectOutputStream output;
-    private ObjectInputStream input;
+    final private Socket socket;
+    final private ObjectOutputStream output;
+    final private ObjectInputStream input;
     private static ComunicacaoCliente instancia;
 
     public ComunicacaoCliente(String ip, int porta) throws IOException {
@@ -26,7 +26,7 @@ public class ComunicacaoCliente {
     }
 
     public static ComunicacaoCliente getInstance(String ip, int porta) throws IOException {
-        if(instancia == null){
+        if (instancia == null) {
             instancia = new ComunicacaoCliente(ip, porta);
         }
 
@@ -35,34 +35,34 @@ public class ComunicacaoCliente {
 
     // ALUNO
 
-    public String cadastrarAluno(Aluno aluno) throws IOException, ClassNotFoundException {
+    public boolean cadastrarAluno(Aluno aluno) throws IOException, ClassNotFoundException {
         Mensagem mensagem = new Mensagem(Entidade.ALUNO, Operacao.CADASTRAR, aluno);
 
         output.writeObject(mensagem);
         output.flush();
 
         Mensagem resposta = (Mensagem) input.readObject();
-        return (String) resposta.getDados();
+        return (boolean) resposta.getDados();
     }
 
-    public String alterarAluno(Aluno aluno) throws IOException, ClassNotFoundException {
+    public boolean alterarAluno(Aluno aluno) throws IOException, ClassNotFoundException {
         Mensagem mensagem = new Mensagem(Entidade.ALUNO, Operacao.ALTERAR, aluno);
 
         output.writeObject(mensagem);
         output.flush();
 
         Mensagem resposta = (Mensagem) input.readObject();
-        return (String) resposta.getDados();
+        return (boolean) resposta.getDados();
     }
 
-    public String excluirAluno(int idAluno) throws IOException, ClassNotFoundException {
+    public boolean excluirAluno(int idAluno) throws IOException, ClassNotFoundException {
         Mensagem mensagem = new Mensagem(Entidade.ALUNO, Operacao.EXCLUIR, idAluno);
 
         output.writeObject(mensagem);
         output.flush();
 
         Mensagem resposta = (Mensagem) input.readObject();
-        return (String) resposta.getDados();
+        return (boolean) resposta.getDados();
     }
 
     public ArrayList<Aluno> listarAluno() throws IOException, ClassNotFoundException {
@@ -114,8 +114,8 @@ public class ComunicacaoCliente {
         return (ArrayList<Aluno>) resposta.getDados();
     }
 
-    public Aluno buscarAluno(int codigo) throws IOException, ClassNotFoundException {
-        Mensagem mensagem = new Mensagem(Entidade.ALUNO, Operacao.BUSCAR, codigo);
+    public Aluno buscarAluno(int idAluno) throws IOException, ClassNotFoundException {
+        Mensagem mensagem = new Mensagem(Entidade.ALUNO, Operacao.BUSCAR, idAluno);
 
         output.writeObject(mensagem);
         output.flush();
@@ -126,34 +126,34 @@ public class ComunicacaoCliente {
 
     // ESCOLA
 
-    public String cadastrarEscola(Escola escola) throws IOException, ClassNotFoundException {
+    public boolean cadastrarEscola(Escola escola) throws IOException, ClassNotFoundException {
         Mensagem mensagem = new Mensagem(Entidade.ESCOLA, Operacao.CADASTRAR, escola);
 
         output.writeObject(mensagem);
         output.flush();
 
         Mensagem resposta = (Mensagem) input.readObject();
-        return (String) resposta.getDados();
+        return (boolean) resposta.getDados();
     }
 
-    public String alterarEscola(Escola escola) throws IOException, ClassNotFoundException {
+    public boolean alterarEscola(Escola escola) throws IOException, ClassNotFoundException {
         Mensagem mensagem = new Mensagem(Entidade.ESCOLA, Operacao.ALTERAR, escola);
 
         output.writeObject(mensagem);
         output.flush();
 
         Mensagem resposta = (Mensagem) input.readObject();
-        return (String) resposta.getDados();
+        return (boolean) resposta.getDados();
     }
 
-    public String excluirEscola(int idEscola) throws IOException, ClassNotFoundException {
+    public boolean excluirEscola(int idEscola) throws IOException, ClassNotFoundException {
         Mensagem mensagem = new Mensagem(Entidade.ESCOLA, Operacao.EXCLUIR, idEscola);
 
         output.writeObject(mensagem);
         output.flush();
 
         Mensagem resposta = (Mensagem) input.readObject();
-        return (String) resposta.getDados();
+        return (boolean) resposta.getDados();
     }
 
     public ArrayList<Escola> listarEscola() throws IOException, ClassNotFoundException {
@@ -166,8 +166,8 @@ public class ComunicacaoCliente {
         return (ArrayList<Escola>) resposta.getDados();
     }
 
-    public Escola buscarEscola(int codigo) throws IOException, ClassNotFoundException {
-        Mensagem mensagem = new Mensagem(Entidade.ESCOLA, Operacao.BUSCAR, codigo);
+    public Escola buscarEscola(int idEscola) throws IOException, ClassNotFoundException {
+        Mensagem mensagem = new Mensagem(Entidade.ESCOLA, Operacao.BUSCAR, idEscola);
 
         output.writeObject(mensagem);
         output.flush();
@@ -178,5 +178,54 @@ public class ComunicacaoCliente {
 
     //NUTRICIONISTA
 
+    public boolean cadastrarNutricionista(Nutricionista nutricionista) throws IOException, ClassNotFoundException {
+        Mensagem mensagem = new Mensagem(Entidade.NUTRICIONISTA, Operacao.CADASTRAR, nutricionista);
+
+        output.writeObject(mensagem);
+        output.flush();
+
+        Mensagem resposta = (Mensagem) input.readObject();
+        return (boolean) resposta.getDados();
+    }
+
+    public boolean alterarNutricionista(Nutricionista nutricionista) throws IOException, ClassNotFoundException {
+        Mensagem mensagem = new Mensagem(Entidade.NUTRICIONISTA, Operacao.ALTERAR, nutricionista);
+
+        output.writeObject(mensagem);
+        output.flush();
+
+        Mensagem resposta = (Mensagem) input.readObject();
+        return (boolean) resposta.getDados();
+    }
+
+    public boolean excluirNutricionista(int idNutricionista) throws IOException, ClassNotFoundException {
+        Mensagem mensagem = new Mensagem(Entidade.NUTRICIONISTA, Operacao.ALTERAR, idNutricionista);
+
+        output.writeObject(mensagem);
+        output.flush();
+
+        Mensagem resposta = (Mensagem) input.readObject();
+        return (boolean) resposta.getDados();
+    }
+
+    public ArrayList<Nutricionista> listarNutricionista() throws IOException, ClassNotFoundException {
+        Mensagem mensagem = new Mensagem(Entidade.NUTRICIONISTA, Operacao.LISTAR);
+
+        output.writeObject(mensagem);
+        output.flush();
+
+        Mensagem resposta = (Mensagem) input.readObject();
+        return (ArrayList<Nutricionista>) resposta.getDados();
+    }
+
+    public Nutricionista buscarNutricionista(int idNutricionista) throws IOException, ClassNotFoundException {
+        Mensagem mensagem = new Mensagem(Entidade.NUTRICIONISTA, Operacao.LISTAR, idNutricionista);
+
+        output.writeObject(mensagem);
+        output.flush();
+
+        Mensagem resposta = (Mensagem) input.readObject();
+        return (Nutricionista) resposta.getDados();
+    }
 
 }

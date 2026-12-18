@@ -58,6 +58,16 @@ public class RepositorioEscola {
         return new ArrayList<>(bancoDeEscola);
     }
 
+    public Escola buscarEscola(int idEscola) {
+        for (Escola e : bancoDeEscola) {
+            if (e.getId() == idEscola) {
+                return e;
+            }
+        }
+
+        return null;
+    }
+
     public int buscarPosicao(int idEscola) {
         for (Escola e : bancoDeEscola) {
             if (e.getId() == idEscola) {

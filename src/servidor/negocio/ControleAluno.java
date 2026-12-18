@@ -96,4 +96,12 @@ public class ControleAluno {
     private double calcularIMC(double altura, double peso){
         return peso/(altura * altura);
     }
+
+    public Aluno buscarAluno(int idAluno) {
+        if (idAluno >= 0) {
+            return repositorio.buscarAluno(idAluno);
+        }
+
+        return null;
+    }
 }

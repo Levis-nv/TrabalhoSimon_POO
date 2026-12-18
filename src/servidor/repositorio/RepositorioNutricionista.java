@@ -59,13 +59,23 @@ public class RepositorioNutricionista {
     }
 
     public int buscarPosicao(int idNutricionista) {
-        for (Nutricionista e : bancoDeNutricionista) {
-            if (e.getId() == idNutricionista) {
-                return bancoDeNutricionista.indexOf(e);
+        for (Nutricionista n : bancoDeNutricionista) {
+            if (n.getId() == idNutricionista) {
+                return bancoDeNutricionista.indexOf(n);
             }
         }
 
         return -1;
+    }
+
+    public Nutricionista buscarNutricionista(int idNutricionista) {
+        for (Nutricionista n : bancoDeNutricionista) {
+            if (n.getId() == idNutricionista) {
+                return n;
+            }
+        }
+
+        return null;
     }
 
     public boolean verificarNutricionista(Nutricionista nutricionista){

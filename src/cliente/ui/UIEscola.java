@@ -8,11 +8,11 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class UIEscola {
-    private Scanner scan;
-    private FachadaCliente fachada;
+    private final Scanner scan;
+    private final FachadaCliente fachada;
 
-    public UIEscola(FachadaCliente fachada) {
-        this.scan = new Scanner(System.in);
+    public UIEscola(FachadaCliente fachada, Scanner scan) {
+        this.scan = scan;
         this.fachada = fachada;
     }
 
@@ -71,10 +71,21 @@ public class UIEscola {
         System.out.println("Escreva o nome da escola:");
         String nome = scan.next();
 
+        while (nome.isEmpty()) {
+            System.out.println("Escreva um nome válido");
+            nome = scan.next();
+        }
+
         Escola escola = new Escola(nome);
 
         try {
-            String resposta = fachada.cadastrarEscola(escola);
+            boolean resposta = fachada.cadastrarEscola(escola);
+
+            if (resposta) {
+                System.out.println("Escola cadastrada com sucesso");
+            } else {
+                System.out.println("Erro ao cadastrar escola");
+            }
 
             System.out.println(resposta);
         } catch (IOException e) {
@@ -123,9 +134,19 @@ public class UIEscola {
         System.out.println("Escreva o novo nome");
         escolaAlterada.setNome(scan.next());
 
+        while (escolaAlterada.getNome().isEmpty()) {
+            System.out.println("Escreva um nome válido");
+            escolaAlterada.setNome(scan.next());
+        }
+
         try {
-            String resposta = fachada.alterarEscola(escolaAlterada);
-            System.out.println(resposta);
+            boolean resposta = fachada.alterarEscola(escolaAlterada);
+
+            if (resposta) {
+                System.out.println("Escola alterada com sucesso");
+            } else {
+                System.out.println("Erro ao altarar a escola");
+            }
 
         } catch (IOException e) {
             System.out.println("Erro na comunicação com o servidor");
@@ -171,9 +192,14 @@ public class UIEscola {
         }
 
         try {
-            String resposta = fachada.excluirEscola(escola.getId());
+            boolean resposta = fachada.excluirEscola(escola.getId());
 
-            System.out.println(resposta);
+            if (resposta) {
+                System.out.println("Escola excluida com sucesso");
+            } else {
+                System.out.println("Erro ao excluir escola");
+            }
+
         } catch (IOException e) {
             System.out.println("Erro na comunicação com o servidor");
 

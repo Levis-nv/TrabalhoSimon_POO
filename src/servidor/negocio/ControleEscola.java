@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class ControleEscola {
 
-    private RepositorioEscola repositorio;
+    private final RepositorioEscola repositorio;
     private static ControleEscola instancia;
 
     public ControleEscola() {
@@ -52,6 +52,10 @@ public class ControleEscola {
 
     public ArrayList<Escola> listarEscolas() {
         return repositorio.listarTodos();
+    }
+
+    public Escola buscarEscola(int idEscola) {
+        return repositorio.buscarEscola(idEscola);
     }
 
     private boolean validacao(Escola escola) {

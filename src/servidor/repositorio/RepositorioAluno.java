@@ -95,6 +95,16 @@ public class RepositorioAluno {
         return lista;
     }
 
+    public Aluno buscarAluno(int idAluno) {
+        for (Aluno a : bancoDeAlunos) {
+            if (a.getId() == idAluno) {
+                return a;
+            }
+        }
+
+        return null;
+    }
+
     public int buscarPosicao(int idAluno) {
         for (Aluno a : bancoDeAlunos) {
             if (a.getId() == idAluno) {
